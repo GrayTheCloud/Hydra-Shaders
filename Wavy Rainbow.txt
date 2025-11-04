@@ -1,0 +1,17 @@
+osc(2, 0.1, 5)
+.rotate( () => time%4320 )
+.modulateScrollX(osc(125),0.1, .2)
+.modulateScrollY(osc(10), 0.5, .5)
+//.modulateKaleid(osc(5,0.1,10),10)
+.mask(
+  shape(4, .5,0.001).scroll(
+    () => -mouse.y / height,
+    () => -mouse.x / width )
+  .rotate( () => time%10 )
+  .modulateScrollX(osc(1000),0.1, .2)
+  .modulateKaleid(osc(100,0.1,1),10)
+)
+.out()
+
+
+//.out(o0)

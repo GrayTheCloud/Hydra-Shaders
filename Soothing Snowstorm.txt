@@ -1,0 +1,38 @@
+bpm = 10
+
+noise(5)
+.modulate(o0)
+.modulate(o1, [.09, .17, .06, .2, .5, .3].smooth())
+.brightness([.5, .25,  .75, .25].ease())
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o2, .1)
+// .modulateHue(o3, .05)
+.add(o3, .05)
+.out(o0)
+
+voronoi(100)
+.scrollX(10,-.1)
+.scrollY(10, -.2)
+.blend(voronoi(100, 2).scrollX(-10, -.2).scrollY(-10, -.2))
+.blend(o1)
+.mask(o0, [0, 1].smooth())
+.out(o1)
+
+noise(5, .5)
+.rotate( () => time%360 /100)
+.invert()
+.color(0, [0.2, .75].smooth(), 0.89)
+.blend(noise(), .5)
+.out(o2)
+
+voronoi(25,2,10)
+.brightness(0.15)
+.modulate(osc(10))
+.modulateRotate(osc(5))
+.luma()
+.out(o3)
+
+render(o0)

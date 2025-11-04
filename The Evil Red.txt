@@ -1,0 +1,6 @@
+osc()
+.modulateRotate(o0)
+.modulate(noise(5))
+.color(1, 0, 0)
+.posterize(5)
+.out(o0)
