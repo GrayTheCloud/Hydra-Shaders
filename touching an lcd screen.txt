@@ -1,0 +1,16 @@
+osc(1, .1, 5)
+	.modulate(noise())
+  	.modulateRotate(noise(100))
+
+	// bg noise level, when number is small makes these big
+	// chunks of noise that moves around, when big makes bg
+	// staticy
+
+	.modulatePixelate(noise(100)) 
+	// together: pastel oilslick
+	// .hue( hue = .4 ) // pink => red => green
+  	// .hue( hue = .1) //teal => indigo => purple
+
+	// foreground noise, makes the rings of static
+	.modulatePixelate(noise(10))
+	.out()
